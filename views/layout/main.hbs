@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>{{title}}</title>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-5">
+        <header class="mb-6">
+            <h1 class="text-4xl font-bold text-center">{{title}}</h1>
+        </header>
+        <main>
+            {{{body}}}
+        </main>
+        <footer class="mt-10 text-center">
+            <p class="text-gray-600">© {{currentYear}} Your Company Name. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

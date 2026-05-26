@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>Admin Panel</title>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-5">
+        <h1 class="text-3xl font-bold mb-6 text-center">Admin Panel</h1>
+        <table class="min-w-full bg-white border rounded-lg shadow-md">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="border p-3 text-left">Ticket No</th>
+                    <th class="border p-3 text-left">User  Email</th>
+                    <th class="border p-3 text-left">Description</th>
+                    <th class="border p-3 text-left">Status</th>
+                    <th class="border p-3 text-left">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each tickets}}
+                    <tr class="hover:bg-gray-100">
+                        <td class="border p-3">{{this._id}}</td>
+                        <td class="border p-3">{{this.userId.email}}</td>
+                        <td class="border p-3">{{this.description}}</td>
+                        <td class="border p-3">{{this.status}}</td>
+                        <td class="border p-3">
+                            <form action="/admin/tickets/{{this._id}}/status" method="POST" class="inline">
+                                <select name="status" class="border p-1 rounded">
+                                    <option value="Open">Open</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                                <button type="submit" class="bg-blue-500 text-white py-1 px-3 rounded hover:bg-blue-600 transition duration-200">Update</button>
+                            </form>
+                            <form action="/admin/tickets/{{this._id}}/delete" method="POST" class="inline">
+                                <button type="submit" class="bg-red-500 text-white py-1 px-3 rounded hover:bg-red-600 transition duration-200">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

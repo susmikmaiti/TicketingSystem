@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Your Tickets</title>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 w-96">
+        <h1 class="text-3xl font-bold text-center mb-6">Your Tickets</h1>
+        <form action="/user/tickets" method="POST" class="mb-5">
+            <textarea name="description" placeholder="Ticket Description" required class="border border-gray-300 p-3 w-full mb-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-150"></textarea>
+            <button type="submit" class="bg-blue-600 text-white py-2 rounded-lg w-full hover:bg-blue-700 transition duration-200">Create Ticket</button>
+        </form>
+        <ul>
+            {{#each tickets}}
+                <li class="border border-gray-300 p-4 mb-4 rounded-lg">
+                    <strong>Ticket No:</strong> {{this._id}} - <strong>Status:</strong> {{this.status}} - <strong>Description:</strong> {{this.description}}
+                    <a href="/user/tickets/{{this._id}}" class="text-blue-500 hover:underline">Check Status</a>
+                </li>
+            {{/each}}
+        </ul>
+    </div>
+</body>
+</html>

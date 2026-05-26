@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>User Registration</title>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-8 w-96">
+        <h1 class="text-3xl font-bold text-center mb-6">User  Registration</h1>
+        {{#if message}}
+            <div class="bg-red-600 text-white p-3 rounded mb-4 text-center font-semibold">{{message}}</div>
+        {{/if}}
+        <form action="/user/register" method="POST">
+            <input type="text" name="fullname" placeholder="Full Name" required class="border border-gray-300 p-3 w-full mb-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-150">
+            <input type="text" name="username" placeholder="Username" required class="border border-gray-300 p-3 w-full mb-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-150">
+            <input type="text" name="mobile_no" placeholder="Mobile No" required class="border border-gray-300 p-3 w-full mb-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-150">
+            <input type="email" name="email" placeholder="Email" required class="border border-gray-300 p-3 w-full mb-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-150">
+            <input type="password" name="password" placeholder="Password" required class="border border-gray-300 p-3 w-full mb-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition duration-150">
+            <button type="submit" class="bg-blue-600 text-white py-2 rounded-lg w-full hover:bg-blue-700 transition duration-200">Register</button>
+        </form>
+        <a href="/user/login" class="text-blue-600 text-center block mt-4 hover:underline">Already have an account? Login</a>
+    </div>
+</body>
+</html>
